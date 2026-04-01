@@ -1,47 +1,45 @@
-import java.util.Scanner;
+import java.util.Scanner; // Importing Scanner class to enable reading input from the user
 
 public class lvl1problem2 {
+
+    /**
+     * Method to calculate the maximum number of handshakes possible
+     * Uses the combination formula: C(n, 2) = n * (n - 1) / 2
+     * This formula gives the number of unique pairs that can be formed from n people
+     * Each unique pair = one handshake
+     *
+     * @param numberOfStudents - Total number of students in the group
+     * @return                 - Maximum number of possible handshakes
+     */
+    public static int calculateHandshakes(int numberOfStudents) {
+
+        // Apply the combination formula: n * (n - 1) / 2
+        // n     => total number of students
+        // n - 1 => each student shakes hands with every OTHER student (not themselves)
+        // / 2   => each handshake is shared between 2 people, so we avoid counting it twice
+        return (numberOfStudents * (numberOfStudents - 1)) / 2;
+    }
+
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
-        int[] numbers = new int[5];
+        // Create a Scanner object to capture input from the console/keyboard
+        Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Enter 5 numbers:");
+        // Prompt the user to enter the total number of students
+        System.out.print("Enter the number of students: ");
 
-        for (int i = 0; i < numbers.length; i++) {
-            numbers[i] = sc.nextInt();
-        }
+        // Read and store the integer value entered by the user
+        int numberOfStudents = scanner.nextInt();
 
-        for (int i = 0; i < numbers.length; i++) {
+        // Call the calculateHandshakes() method with the number of students
+        // Store the returned result (maximum handshakes) in the handshakes variable
+        int handshakes = calculateHandshakes(numberOfStudents);
 
-            if (numbers[i] > 0) {
+        // Display the result showing how many unique handshakes are possible
+        System.out.println("The maximum number of possible handshakes among " +
+                numberOfStudents + " students is: " + handshakes);
 
-                if (numbers[i] % 2 == 0) {
-                    System.out.println(numbers[i] + " is Positive and Even");
-                } else {
-                    System.out.println(numbers[i] + " is Positive and Odd");
-                }
-
-            }
-            else if (numbers[i] < 0) {
-                System.out.println(numbers[i] + " is Negative");
-            }
-            else {
-                System.out.println(numbers[i] + " is Zero");
-            }
-
-        }
-
-        if (numbers[0] == numbers[4]) {
-            System.out.println("First and Last elements are Equal");
-        }
-        else if (numbers[0] > numbers[4]) {
-            System.out.println("First element is Greater than Last element");
-        }
-        else {
-            System.out.println("First element is Less than Last element");
-        }
-
-        sc.close();
+        // Close the scanner to release resources once input reading is done
+        scanner.close();
     }
 }
