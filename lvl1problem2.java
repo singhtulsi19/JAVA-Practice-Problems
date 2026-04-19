@@ -1,45 +1,57 @@
-import java.util.Scanner; // Importing Scanner class to enable reading input from the user
+import java.util.Scanner;
 
 public class lvl1problem2 {
 
-    /**
-     * Method to calculate the maximum number of handshakes possible
-     * Uses the combination formula: C(n, 2) = n * (n - 1) / 2
-     * This formula gives the number of unique pairs that can be formed from n people
-     * Each unique pair = one handshake
-     *
-     * @param numberOfStudents - Total number of students in the group
-     * @return                 - Maximum number of possible handshakes
-     */
-    public static int calculateHandshakes(int numberOfStudents) {
+    public static String createSubstringUsingCharAt(String text, int startIndex, int endIndex) {
+        StringBuilder substringBuilder = new StringBuilder();
 
-        // Apply the combination formula: n * (n - 1) / 2
-        // n     => total number of students
-        // n - 1 => each student shakes hands with every OTHER student (not themselves)
-        // / 2   => each handshake is shared between 2 people, so we avoid counting it twice
-        return (numberOfStudents * (numberOfStudents - 1)) / 2;
+        for (int index = startIndex; index < endIndex; index++) {
+            substringBuilder.append(text.charAt(index));
+        }
+
+        return substringBuilder.toString();
+    }
+
+    public static boolean compareStringsUsingCharAt(String firstText, String secondText) {
+        if (firstText.length() != secondText.length()) {
+            return false;
+        }
+
+        for (int index = 0; index < firstText.length(); index++) {
+            if (firstText.charAt(index) != secondText.charAt(index)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public static void main(String[] args) {
-
-        // Create a Scanner object to capture input from the console/keyboard
         Scanner scanner = new Scanner(System.in);
 
-        // Prompt the user to enter the total number of students
-        System.out.print("Enter the number of students: ");
+        System.out.print("Enter the text: ");
+        String text = scanner.next();
 
-        // Read and store the integer value entered by the user
-        int numberOfStudents = scanner.nextInt();
+        System.out.print("Enter the start index: ");
+        int startIndex = scanner.nextInt();
 
-        // Call the calculateHandshakes() method with the number of students
-        // Store the returned result (maximum handshakes) in the handshakes variable
-        int handshakes = calculateHandshakes(numberOfStudents);
+        System.out.print("Enter the end index: ");
+        int endIndex = scanner.nextInt();
 
-        // Display the result showing how many unique handshakes are possible
-        System.out.println("The maximum number of possible handshakes among " +
-                numberOfStudents + " students is: " + handshakes);
+        if (startIndex < 0 || endIndex > text.length() || startIndex > endIndex) {
+            System.out.println("Invalid indexes. Use indexes between 0 and " + text.length() + ".");
+            scanner.close();
+            return;
+        }
 
-        // Close the scanner to release resources once input reading is done
+        String userDefinedSubstring = createSubstringUsingCharAt(text, startIndex, endIndex);
+        String builtInSubstring = text.substring(startIndex, endIndex);
+        boolean areSame = compareStringsUsingCharAt(userDefinedSubstring, builtInSubstring);
+
+        System.out.println("Substring using charAt(): " + userDefinedSubstring);
+        System.out.println("Substring using substring(): " + builtInSubstring);
+        System.out.println("Both substrings are the same: " + areSame);
+
         scanner.close();
     }
 }
